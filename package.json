@@ -1,0 +1,17 @@
+{
+  "name": "aidyor-x402-example",
+  "version": "1.0.0",
+  "description": "Example AI agent that scans a token with AIDYOR before trading, paying per scan via x402",
+  "type": "module",
+  "scripts": {
+    "scan": "tsx agent.ts"
+  },
+  "dependencies": {
+    "@x402/evm": "latest",
+    "@x402/fetch": "latest",
+    "tsx": "latest",
+    "viem": "latest"
+  },
+  "keywords": ["x402", "ai-agents", "crypto", "security", "honeypot", "rug-pull", "usdc", "base"],
+  "license": "MIT"
+}
