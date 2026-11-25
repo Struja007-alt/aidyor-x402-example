@@ -18,7 +18,7 @@ Failed requests are not charged.
 Requires Node 20+.
 
 ```bash
-git clone https://github.com/<you>/aidyor-x402-example
+git clone https://github.com/Struja007-alt/aidyor-x402-example
 cd aidyor-x402-example
 npm install
 export EVM_PRIVATE_KEY=0x...   # a DEDICATED wallet holding a few dollars of USDC on Base
