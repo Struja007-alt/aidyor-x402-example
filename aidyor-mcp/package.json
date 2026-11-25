@@ -1,0 +1,20 @@
+{
+  "name": "aidyor-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AIDYOR token security scans, paid per call via x402 (USDC on Base)",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "latest",
+    "@x402/evm": "latest",
+    "@x402/fetch": "latest",
+    "tsx": "latest",
+    "viem": "latest",
+    "zod": "latest"
+  },
+  "keywords": ["mcp", "x402", "crypto", "security", "honeypot", "rug-pull", "ai-agents"],
+  "license": "MIT"
+}
