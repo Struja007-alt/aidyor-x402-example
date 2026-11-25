@@ -29,6 +29,8 @@ npx tsx agent.ts 0xTOKEN_ADDRESS base
 
 ## `agent.ts`
 
+The full file is in this repo. The core of it:
+
 ```ts
 import { x402Client, wrapFetchWithPayment } from "@x402/fetch";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
@@ -48,17 +50,17 @@ if (!res.ok) throw new Error(`Scan failed: HTTP ${res.status}`);
 console.log(JSON.stringify(await res.json(), null, 2));
 ```
 
-## Pattern: scan before you swap
+The repo version also checks the price first and refuses to pay more than a cap (default $0.10, set with `AIDYOR_MAX_ATOMIC`).
+
+## Use the result in your agent
 
 ```ts
-const report = await scan(tokenAddress, chain);   // $0.05
-if (report.risk !== "safe") {
-  throw new Error("Blocked: token failed security check");
-}
-await swap(tokenAddress);
+const report = await res.json();
+// Inspect `report` for the risk fields and decide your own threshold.
+// Skip the trade unless the result is clearly safe.
 ```
 
-Check the real response fields (`curl` the endpoint, or see the [OpenAPI spec](https://aidyor.app/openapi.json)) and adapt the condition above. Treat any non-safe or unknown result as a reason not to trade.
+Run one scan and look at the real JSON to see which fields to use. Treat any unknown or failed result as a reason not to trade.
 
 ## Try it without paying
 
