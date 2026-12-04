@@ -1,5 +1,7 @@
 # aidyor-x402-example
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/struja007-alt-aidyor-x402-example-tz747h)](https://m8ven.ai/mcp/struja007-alt-aidyor-x402-example-tz747h?s=readme)
+
 An AI agent that checks a token for scams **before** it buys, paying $0.05 per scan in USDC over [x402](https://x402.org). No API key, no signup, no account.
 
 [AIDYOR](https://aidyor.app) detects honeypots, rug pulls and scam tokens across 9 chains: Ethereum, BSC, Solana, Polygon, Arbitrum, Base, Avalanche, Fantom and Optimism.
