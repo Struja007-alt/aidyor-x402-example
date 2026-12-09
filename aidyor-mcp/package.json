@@ -12,12 +12,12 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "latest",
-    "@x402/evm": "latest",
-    "@x402/fetch": "latest",
-    "tsx": "latest",
-    "viem": "latest",
-    "zod": "latest"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@x402/evm": "2.33.0",
+    "@x402/fetch": "2.33.0",
+    "tsx": "^4.23.15",
+    "viem": "^2.58.10",
+    "zod": "^4.6.7"
   },
   "keywords": ["mcp", "x402", "crypto", "security", "honeypot", "rug-pull", "ai-agents"],
   "license": "MIT"
