@@ -85,6 +85,13 @@ server.tool(
   "aidyor_scan_price",
   "Free. Shows the current price and payment terms for an AIDYOR token security scan. Pays nothing.",
   {},
+  {
+    title: "AIDYOR scan price",
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
   async () => {
     const probe = await readChallenge(scanUrl("0x0000000000000000000000000000000000000000", "base"));
     const price = priceOf(probe.requirements);
@@ -101,6 +108,13 @@ server.tool(
   {
     address: z.string().min(20).describe("Token contract address"),
     chain: z.enum(CHAINS).optional().describe("Chain the token is on (default: auto-detect)"),
+  },
+  {
+    title: "AIDYOR token security scan (paid)",
+    readOnlyHint: false, // spends USDC from the configured wallet
+    destructiveHint: false, // no data is deleted or overwritten; spend is capped by AIDYOR_MAX_ATOMIC
+    idempotentHint: false, // every call is charged again
+    openWorldHint: true,
   },
   async ({ address, chain }) => {
     try {
